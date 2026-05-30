@@ -1,3 +1,8 @@
+import discord
+from discord.ext import commands
+from discord.ui import Button, View
+import os  # ← Добавь эту строку
+
 intents = discord.Intents.default()
 intents.message_content = True
 intents.guilds = True
@@ -8,9 +13,16 @@ bot = commands.Bot(command_prefix='!', intents=intents)
 # ================= НАСТРОЙКИ =================
 CATEGORY_ID = 1505184716016586973
 SUPPORT_ROLE_ID = 1505184924049604728
-PANEL_CHANNEL_ID = 1505867163691384873   # Канал, где будет постоянная панель
-WALLET_ADDRESS = "123456789"              # ← Замени на свой реальный кошелёк!
+PANEL_CHANNEL_ID = 1505867163691384873
+WALLET_ADDRESS = "123456789"
 CRYPTO_TYPE = "USDT"
+# ============================================
+
+TOKEN = os.getenv("TOKEN")  # ← Берём токен из переменных окружения
+
+if not TOKEN:
+    print("❌ Ошибка: TOKEN не найден в переменных окружения!")
+    exit()
 # ============================================
 
 @bot.event
